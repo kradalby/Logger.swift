@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+jobs:
+  nix:
+    uses: kradalby/kranix/.github/workflows/flake.yml@main
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    with:
+      # Not aarch64-linux: no cache has Swift for it, and compiling that takes
+      # hours.
+      systems: x86_64-linux aarch64-darwin
