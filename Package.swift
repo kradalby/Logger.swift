@@ -9,6 +9,7 @@ let package = Package(
     // Products define the executables and libraries produced by a package, and make them visible to other packages.
     .library(
       name: "Logger",
+      type: .static,
       targets: ["Logger"])
   ],
   dependencies: [
@@ -23,7 +24,7 @@ let package = Package(
       name: "Logger",
       dependencies: ["Rainbow"]),
     .testTarget(
-      name: "Logger.swiftTests",
+      name: "LoggerTests",
       dependencies: ["Logger"]),
   ]
 )
